@@ -135,3 +135,48 @@ export function Hsk6Art() {
     </>
   );
 }
+
+export function ShopArt() {
+  // túi mua hàng cam FITGEAR, quả tạ và nhãn giá giảm, nền kem – cam nhạt. Đồ vật dồn sang phải (xMaxYMid) vì thẻ này
+  // trải ngang 2 cột trên máy tính, còn trên điện thoại chỉ thấy phần bên phải của tranh.
+  return (
+    <svg className="choice__art" viewBox="0 0 900 460" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sh-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFF6EE" /><stop offset=".55" stopColor="#FBDCC8" /><stop offset="1" stopColor="#F2A882" /></linearGradient>
+        <linearGradient id="sh-bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F06A3F" /><stop offset="1" stopColor="#C9431D" /></linearGradient>
+      </defs>
+      <rect width="900" height="460" fill="url(#sh-bg)" />
+      <g className="far" fill="#E8552B" opacity=".09"><circle cx="160" cy="90" r="120" /><circle cx="820" cy="400" r="130" /><circle cx="470" cy="40" r="60" /></g>
+      {/* thu nhỏ và đẩy lên góc trên phải để trên điện thoại phần tranh không bị tấm kính chữ che */}
+      <g transform="translate(258 -44) scale(.72)">
+        <g className="near">
+          {/* túi mua hàng */}
+          <g transform="translate(650 70)">
+            <path d="M44 66 C44 10 156 10 156 66" fill="none" stroke="#9E3315" strokeWidth="12" strokeLinecap="round" />
+            <path d="M14 60 H186 L200 250 Q201 262 189 262 H11 Q-1 262 0 250Z" fill="url(#sh-bag)" />
+            <path d="M14 60 H186 L188 86 H12Z" fill="#FFFFFF" opacity=".14" />
+            <circle cx="44" cy="92" r="7" fill="#7E2A10" /><circle cx="156" cy="92" r="7" fill="#7E2A10" />
+            {/* tia chớp "fit" giữa túi */}
+            <path d="M108 120 L78 178 H102 L92 224 L128 160 H104Z" fill="#FFFFFF" />
+          </g>
+          {/* nhãn giảm giá treo chéo */}
+          <g transform="translate(610 120) rotate(-14)">
+            <path d="M0 0 H70 L92 22 L70 44 H0 Q-8 44 -8 36 V8 Q-8 0 0 0Z" fill="#FFFFFF" />
+            <circle cx="74" cy="22" r="5" fill="#F2A882" />
+            <text x="30" y="29" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="800" fontSize="20" fill="#C9431D">−15%</text>
+          </g>
+        </g>
+        <g className="mid">
+          {/* quả tạ nằm dưới chân túi */}
+          <g transform="translate(660 352) rotate(-6)">
+            <rect x="-110" y="-9" width="220" height="18" rx="9" fill="#3A2A22" />
+            <rect x="-104" y="-44" width="34" height="88" rx="10" fill="#2B201B" />
+            <rect x="-72" y="-34" width="22" height="68" rx="8" fill="#4A3830" />
+            <rect x="70" y="-44" width="34" height="88" rx="10" fill="#2B201B" />
+            <rect x="50" y="-34" width="22" height="68" rx="8" fill="#4A3830" />
+          </g>
+        </g>
+      </g>
+    </svg>
+  );
+}

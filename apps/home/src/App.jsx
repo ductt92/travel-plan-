@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Icon } from '@trang/ui';
 import { Tag } from 'react-liquis-glass';
 import { GlassToggle } from '@trang/ui/glass';
-import { MapArt, ZhArt, Hsk6Art, AdminArt } from './Art.jsx';
+import { MapArt, ZhArt, Hsk6Art, AdminArt, ShopArt } from './Art.jsx';
 
 // số liệu tính lúc build trong vite.config.js
 const { zh, hsk6, courses } = __STATS__; // eslint-disable-line no-undef
@@ -29,6 +29,11 @@ const CHOICES = [
     id: 'admin', href: 'quan-ly/', tag: 'Học liệu', title: 'Quản lý học liệu', cta: 'Mở trang quản lý',
     text: 'Giáo trình, bài học và tài liệu đi kèm của Hán Lộ, HSK 6 và 顶石中文: dung lượng repo, Neon, R2 và link video YouTube.',
     chips: [`${courses} giáo trình`, `${n(zh.lessons + hsk6.lessons)} bài`, `${n(zh.youtube)} video YouTube`], Art: AdminArt
+  },
+  {
+    id: 'shop', href: 'ban-hang/', tag: 'FITGEAR · Đồ tập', title: 'Web bán đồ tập', cta: 'Vào cửa hàng',
+    text: 'FITGEAR bán đồ tập gym, yoga và chạy bộ: giỏ hàng, mã giảm giá, đặt hàng và tra cứu đơn. Sản phẩm, đơn hàng, banner, menu đều sửa được trong trang quản trị.',
+    chips: ['17 sản phẩm', '7 danh mục', 'Có trang quản trị'], Art: ShopArt   // số sản phẩm, danh mục đọc từ API cửa hàng (useShopChips)
   }
 ];
 
@@ -43,6 +48,21 @@ function useMapChips() {
       const trips = all.flatMap(e => e.trips || []);
       setChips([`${all.filter(e => e.status === 'visited').length}/34 tỉnh đã đi`, `${trips.length} chuyến đi`,
         `${trips.reduce((s, t) => s + (t.places?.length || 0), 0)} địa điểm`]);
+    }).catch(() => {});
+    return () => { on = false; };
+  }, []);
+  return chips;
+}
+
+/** Số sản phẩm và danh mục của cửa hàng (/api/node/ban-hang/site); lỗi hay chưa có API thì giữ chip mặc định */
+function useShopChips() {
+  const [chips, setChips] = useState(null);
+  useEffect(() => {
+    let on = true;
+    fetch('/api/node/ban-hang/site').then(r => (r.ok ? r.json() : null)).then(d => {
+      const cats = d?.categories || [];
+      if (!on || !cats.length) return;
+      setChips([`${n(cats.reduce((s, c) => s + (c.count || 0), 0))} sản phẩm`, `${cats.length} danh mục`, 'Có trang quản trị']);
     }).catch(() => {});
     return () => { on = false; };
   }, []);
@@ -89,7 +109,7 @@ function ChoiceCard({ c, chips = c.chips }) {
 
 export function App() {
   const d = new Date();
-  const mapChips = useMapChips();
+  const live = { map: useMapChips(), shop: useShopChips() };
   return (
     <>
       <main className="home">
@@ -101,7 +121,7 @@ export function App() {
           <h1>{greeting(d.getHours())}, hôm nay mở <em>trang nào</em>?</h1>
           <NgocCountdown now={d} />
         </header>
-        <div className="home__choices">{CHOICES.map(c => <ChoiceCard key={c.id} c={c} chips={c.id === 'map' ? mapChips ?? c.chips : c.chips} />)}</div>
+        <div className="home__choices">{CHOICES.map(c => <ChoiceCard key={c.id} c={c} chips={live[c.id] ?? c.chips} />)}</div>
       </main>
       <footer className="home__foot">Sổ tay chuyến Tam Đảo – Đà Lạt vẫn mở được từ trong bản đồ, hoặc ở <a href="travel/">travel/</a>.</footer>
     </>
