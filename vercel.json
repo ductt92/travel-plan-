@@ -39,5 +39,17 @@
       "source": "/ban-hang/:path*",
       "destination": "/ban-hang/index.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/du-an",
+      "destination": "/grinbit/",
+      "permanent": true
+    },
+    {
+      "source": "/du-an/:path*",
+      "destination": "/grinbit/:path*",
+      "permanent": true
+    }
   ]
 }

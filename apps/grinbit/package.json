@@ -1,5 +1,5 @@
 {
-  "name": "@trang/du-an",
+  "name": "@trang/grinbit",
   "private": true,
   "scripts": {
     "dev": "next dev -p 5180",

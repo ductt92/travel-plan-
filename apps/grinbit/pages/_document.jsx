@@ -1,8 +1,8 @@
 import { Html, Head, Main, NextScript } from 'next/document';
 
-// The page shell: the design kit's styles (public/assets, served under /du-an/), the palette and page CSS last
+// The page shell: the design kit's styles (public/assets, served under /grinbit/), the palette and page CSS last
 // (public/page.css). The page ships no React runtime (pages/index.jsx: unstable_runtimeJS false), so the kit's
-// scripts at the end of <body> own the motion, with nothing to hydrate over them. Paths are relative to /du-an/.
+// scripts at the end of <body> own the motion, with nothing to hydrate over them. Paths are relative to /grinbit/.
 const KIT_CSS = [
   'assets/system.css', 'assets/ui/cards.css', 'assets/motion/motion.css', 'assets/layout/layout.css', 'assets/icons/icon.css',
   'assets/ui/base.css', 'assets/ui/pipeline-board/fragment.css', 'assets/ui/integrations/fragment.css',

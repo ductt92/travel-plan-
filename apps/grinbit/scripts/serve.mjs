@@ -1,5 +1,5 @@
-// Serve the built page (out/) at http://localhost:8767/du-an/, the path it has on the live site.
-// Run `npm -w apps/du-an run build` first.
+// Serve the built page (out/) at http://localhost:8767/grinbit/, the path it has on the live site.
+// Run `npm -w apps/grinbit run build` first.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,9 +10,9 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 
 http.createServer((req, res) => {
   const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  if (p === '/' || p === '/du-an') { res.writeHead(302, { Location: '/du-an/' }); return res.end(); }
-  if (!p.startsWith('/du-an/')) { res.writeHead(404); return res.end('not found'); }
-  let f = path.join(OUT, p.slice('/du-an'.length));
+  if (p === '/' || p === '/grinbit') { res.writeHead(302, { Location: '/grinbit/' }); return res.end(); }
+  if (!p.startsWith('/grinbit/')) { res.writeHead(404); return res.end('not found'); }
+  let f = path.join(OUT, p.slice('/grinbit'.length));
   if (!f.startsWith(OUT)) { res.writeHead(403); return res.end(); }
   if (f.endsWith(path.sep)) f = path.join(f, 'index.html');
   fs.readFile(f, (e, d) => {

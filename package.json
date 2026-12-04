@@ -8,7 +8,7 @@
     "apps/hoc-tieng-trung",
     "apps/ban-do",
     "apps/quan-ly",
-    "apps/du-an"
+    "apps/grinbit"
   ],
   "scripts": {
     "dev:home": "npm -w apps/home run dev",
@@ -18,7 +18,7 @@
     "dev:api": "node scripts/dev-api.mjs",
     "preview": "npx --yes serve@14.2.4 dist -l 4173",
     "dev:admin": "npm -w apps/quan-ly run dev",
-    "dev:du-an": "npm -w apps/du-an run dev"
+    "dev:grinbit": "npm -w apps/grinbit run dev"
   },
   "dependencies": {
     "express": "5.1.0",

@@ -27,7 +27,8 @@
   #domains .card > p { color: var(--p-ink); }
   #services .loop-pause:focus-visible { opacity: 1; }
   html { scroll-behavior: smooth; }
-  .nav__logo img { height: 32px; }
+  .nav__logo { gap: 10px; font-weight: 500; }
+  .nav__logo img { height: 28px; }
   @media (max-width: 359px) { .nav:not(.is-open) .nav__actions { display: none; } .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   #more .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); margin-top: var(--s-8); }
@@ -40,8 +41,7 @@
     #domains .ui-chat__day { display: none; }
     #services .rows p { display: none; }
     #services .frame { --ratio: 100%; }
-    #more .more__dg { --ratio: 90%; margin-top: var(--s-6); }
-    #more .rows p { display: none; }
+    #more .more__dg { --ratio: 92%; margin-top: var(--s-6); }
     #stack { display: flex; flex-direction: column; }
     #stack > .wrap { flex: 1; display: flex; flex-direction: column; }
     #stack .stackwrap { flex: 1; display: flex; }

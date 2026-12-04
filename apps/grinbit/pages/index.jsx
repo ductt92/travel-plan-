@@ -22,7 +22,7 @@ const DESCRIPTION = 'A software team with 10+ years and 20+ delivered projects i
 const SITE = (process.env.SITE_URL
   || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
   || 'http://localhost:5180').replace(/\/$/, '');
-const URL_ = `${SITE}/du-an/`;
+const URL_ = `${SITE}/grinbit/`;
 
 // structured data for search engines: the organisation and what it offers
 const JSON_LD = {

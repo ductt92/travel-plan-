@@ -3,7 +3,7 @@ export default function Nav() {
     <header className="nav nav--centre">
       <div className="wrap nav__bar">
         <a className="skip-link" href="#top">Skip to content</a>
-        <a className="nav__logo" href="#top" aria-label="Grinbit, back to the top"><img src="brand/logo.svg" alt="" width="36" height="32" /></a>
+        <a className="nav__logo" href="#top"><img src="brand/logo.svg" alt="" width="32" height="28" />Grinbit</a>
         <nav className="nav__links" aria-label="Main">
           <div className="nav__item"><a className="nav__link" href="#services">Services</a></div>
           <div className="nav__item"><a className="nav__link" href="#stack">Stack</a></div>

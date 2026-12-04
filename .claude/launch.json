@@ -61,10 +61,10 @@
       "port": 5173
     },
     {
-      "name": "du-an",
+      "name": "grinbit",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "apps/du-an/scripts/serve.mjs"
+        "apps/grinbit/scripts/serve.mjs"
       ],
       "port": 8767
     }
