@@ -28,6 +28,8 @@
   #services .loop-pause:focus-visible { opacity: 1; }
   html { scroll-behavior: smooth; }
   .nav__logo { gap: 10px; font-weight: 500; }
+  .closing__alt { margin-top: var(--s-5); color: var(--muted); }
+  .closing__alt a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .nav__logo img { height: 28px; }
   @media (max-width: 359px) { .nav:not(.is-open) .nav__actions { display: none; } .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

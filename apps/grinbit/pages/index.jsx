@@ -32,6 +32,7 @@ const JSON_LD = {
   logo: `${URL_}brand/logo.svg`,
   description: 'Web, mobile and API development, end to end: 20+ projects delivered since 2016 across 12 business domains.',
   email: 'dcuttph03526@gmail.com',
+  telephone: '+84983831222',
   knowsAbout: ['React', 'Next.js', 'Vue.js', 'React Native', 'Go', 'NestJS', '.NET', 'Python', 'Three.js', 'Kubernetes', 'SAP integration', 'ERP', 'E-commerce', 'Pharma manufacturing', 'Logistics', 'E-learning', 'Data mining'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
