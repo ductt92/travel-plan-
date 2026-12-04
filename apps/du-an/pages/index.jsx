@@ -9,7 +9,7 @@ import More from '@/components/More';
 import Footer from '@/components/Footer';
 
 /* type: service (a software team hired for projects), site-kind software
-   deal: hero split, nav-centre, close close-type, footer footer-columns, rhythm space, buttons tonal, mark ring;
+   deal: hero split, nav-centre, close close-type, footer footer-columns, rhythm space, buttons tonal, mark: the code-face logo (public/brand);
    palette oxblood-grey; type newsreader
    beats: moment line-carries-colour in #stack; scene dot-becomes-the-full-stop in #approach (cut to #more on the inverse) */
 

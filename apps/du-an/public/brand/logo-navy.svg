@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 6 40 36" fill="none" stroke="#14233a" stroke-linecap="round" stroke-linejoin="round">
+  <!-- the code brackets are the sides of the face -->
+  <path d="M14.5 13 6 24l8.5 11" stroke-width="4.2"/>
+  <path d="M33.5 13 42 24l-8.5 11" stroke-width="4.2"/>
+  <!-- the slash of </> is the swept fringe -->
+  <path d="M29.5 10.5c-2.6 3.6-6.6 5.4-11.4 5.2" stroke-width="3.4"/>
+  <!-- eyes and smile -->
+  <circle cx="20" cy="22.5" r="2.1" fill="#14233a" stroke="none"/>
+  <circle cx="28" cy="22.5" r="2.1" fill="#14233a" stroke="none"/>
+  <path d="M19.2 28.4c2.9 2.6 6.7 2.6 9.6 0" stroke-width="3"/>
+</svg>

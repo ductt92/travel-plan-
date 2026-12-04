@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="closing__links">
           <div className="grid">
             <div className="span-4 stack-4">
-              <a className="nav__logo" href="#top"><span className="mark" data-mark="ring" aria-hidden="true"></span>Capability profile</a>
+              <a className="nav__logo" href="#top" aria-label="Back to the top"><img src="brand/logo.svg" alt="" width="36" height="32" /></a>
               <p className="footer__lede">Web, mobile and APIs, end to end.</p>
             </div>
             <div className="span-2 footer__col"><h3>Services</h3><ul><li><a href="#services">Web and mobile</a></li><li><a href="#services">Backends</a></li></ul></div>
