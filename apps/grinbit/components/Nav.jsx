@@ -11,7 +11,7 @@ export default function Nav() {
           <div className="nav__item"><a className="nav__link" href="#approach">Approach</a></div>
         </nav>
         <div className="nav__actions">
-          <a className="btn btn--primary" href="mailto:hello@grinbit.example?subject=Project%20brief">Send a project brief</a>
+          <a className="btn btn--primary" href="mailto:dcuttph03526@gmail.com?subject=Project%20brief">Send a project brief</a>
         </div>
         <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Open the menu">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>

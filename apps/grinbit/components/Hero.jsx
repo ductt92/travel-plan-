@@ -6,7 +6,7 @@ export default function Hero() {
             <p className="hero__kicker"><span className="dot" aria-hidden="true"></span>20+ projects delivered since 2016</p>
             <h1 id="hero-h">Web, mobile and APIs, built end to end</h1>
             <p className="hero__lead">Ten years of software for pharma, logistics, ERP, e-learning and data analytics. We build the interface and the backend, then ship it to Kubernetes and keep it running.</p>
-            <div className="btn-row"><a className="btn btn--primary" href="mailto:hello@grinbit.example?subject=Project%20brief">Send a project brief<svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8" /><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a><button className="btn btn--secondary" type="button" data-print="">Download PDF</button></div>
+            <div className="btn-row"><a className="btn btn--primary" href="mailto:dcuttph03526@gmail.com?subject=Project%20brief">Send a project brief<svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8" /><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a><button className="btn btn--secondary" type="button" data-print="">Download PDF</button></div>
           </div>
           <div className="hero__media span-6 start-7" role="img" aria-label="A Go backend release: fetch, tests with coverage, a Docker build and a Helm deploy to Kubernetes">
             <div className="stage"><div className="at-rise fit" style={{ '--fit-max': '520px', '--ax': 'max(24px, 50% - 260px)', '--ay': '48px', '--ay-sm': '24px' }} data-ui-loop="">

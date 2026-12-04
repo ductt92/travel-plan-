@@ -7,7 +7,7 @@ export default function Footer() {
             <h2 id="close-h">Tell us what you need built</h2>
             <p>Send a few lines about the product. We reply with an approach, a timeline and a cost estimate.</p>
           </div>
-          <a className="btn btn--primary btn--xl btn--wide" href="mailto:hello@grinbit.example?subject=Project%20brief">Send a project brief<svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8" /><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a>
+          <a className="btn btn--primary btn--xl btn--wide" href="mailto:dcuttph03526@gmail.com?subject=Project%20brief">Send a project brief<svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8" /><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a>
         </div>
         <div className="closing__links">
           <div className="grid">

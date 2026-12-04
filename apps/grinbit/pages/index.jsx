@@ -31,7 +31,7 @@ const JSON_LD = {
   name: 'Grinbit',
   logo: `${URL_}brand/logo.svg`,
   description: 'Web, mobile and API development, end to end: 20+ projects delivered since 2016 across 12 business domains.',
-  email: 'hello@grinbit.example',
+  email: 'dcuttph03526@gmail.com',
   knowsAbout: ['React', 'Next.js', 'Vue.js', 'React Native', 'Go', 'NestJS', '.NET', 'Python', 'Three.js', 'Kubernetes', 'SAP integration', 'ERP', 'E-commerce', 'Pharma manufacturing', 'Logistics', 'E-learning', 'Data mining'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
