@@ -1,0 +1,70 @@
+/* the palette (start.mjs css, oxblood-grey) */
+:root {
+  --p-bg: #e2e2e2; --p-surface: #d6d6d6; --p-ink: #7d0c14; --p-muted: #7a4a4e;
+  --p-accent: #7d0c14; --p-accent-ink: #e2e2e2; --p-action: #7d0c14; --p-action-ink: #e2e2e2;
+  --p-inv-bg: #7d0c14; --p-inv-surface: #862323; --p-inv-ink: #e2e2e2; --p-inv-muted: #d0b3af;
+  --p-inv-accent: #e2e2e2; --p-inv-accent-ink: #7d0c14; --p-inv-action: #e2e2e2; --p-inv-action-ink: #7d0c14;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.025em;
+  --ly-scale: 1.06;
+}
+
+/* page CSS */
+
+  .hero__media { position: relative; background: var(--p-surface); border-radius: var(--r-lg); overflow: hidden; }
+  .stackwrap { min-height: 120px; }
+  /* the stack grid: real logos on light tiles, the name under each, one row per group */
+  .stackgrid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); padding: 0; margin: 0; list-style: none; }
+  .stackgrid li { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); text-align: center; }
+  .stackgrid img { width: 56px; height: 56px; padding: 14px; object-fit: contain; background: #fff; border-radius: var(--r-md); border: 1px solid var(--line); }
+  #domains .panel { --p-h: 300px; }
+  #approach.is-cut .dfs__sub { color: var(--p-inv-ink); }
+  #more .more__dg { margin-top: var(--s-8); --ratio: 58%; padding: 0; }
+  #more .more__dg .dg { position: absolute; inset: 0; }
+  #domains .card > p { color: var(--p-ink); }
+  #services .loop-pause:focus-visible { opacity: 1; }
+  html { scroll-behavior: smooth; }
+  @media (max-width: 639px) { .nav__logo .logo-tail { display: none; } }
+  @media (max-width: 359px) { .nav:not(.is-open) .nav__actions { display: none; } .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  #more .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); margin-top: var(--s-8); }
+  @media (max-width: 639px) { #more .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--s-6); } }
+  @media (max-width: 1023px) { .stackgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); } #services .frame { --ratio: 70%; } }
+  @media (max-width: 639px) {
+    .stackgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); }
+    .stackgrid img { width: 56px; height: 56px; padding: 13px; }
+    #domains .panel { --p-h: 180px; }
+    #domains .ui-chat__day { display: none; }
+    #services .rows p { display: none; }
+    #services .frame { --ratio: 100%; }
+    #more .more__dg { --ratio: 90%; margin-top: var(--s-6); }
+    #more .rows p { display: none; }
+    #stack { display: flex; flex-direction: column; }
+    #stack > .wrap { flex: 1; display: flex; flex-direction: column; }
+    #stack .stackwrap { flex: 1; display: flex; }
+    #stack .stackgrid { flex: 1; align-content: space-between; }
+    #services .stage--fade-b { -webkit-mask-image: none; mask-image: none; }
+    #services .ui-app:nth-child(n+4) { display: none; }
+  }
+  /* Download PDF: the browser's print to PDF, one block per page part, no fixed bar, no motion */
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    html, body { background: #fff !important; }
+    .nav, .nav__toggle, .btn-row, .closing__cta .btn, .ly-float, .ui-pause, [data-ui-pause] { display: none !important; }
+    main > section, footer.closing, .hero { height: auto !important; min-height: 0 !important; padding: 10mm 0 !important; }
+    .hero { padding-top: 0 !important; }
+    .g2 > .wrap { display: block !important; }
+    .g2 > .wrap > * + * { margin-top: 8mm; }
+    .card, .rows li, .stackgrid li, .frame { break-inside: avoid; }
+    #domains, #more, #stack { break-before: page; }
+    .ground-inverse, .sc { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .mo-lc__stage, .dfs__dot { display: none !important; }
+    .mo-lc [data-mo-block], .mo-lc * { opacity: 1 !important; }
+    .sc, .sc__stage { position: static !important; height: auto !important; min-height: 0 !important; }
+    .dfs__line { transform: none !important; white-space: normal !important; }
+    .dfs__sub { opacity: 1 !important; transform: none !important; }
+    * { animation: none !important; transition: none !important; }
+  }

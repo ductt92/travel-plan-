@@ -1,0 +1,11 @@
+{
+ "page": ".taste-skill/site/du-an/index.html",
+ "url": null,
+ "root": ".taste-skill/site",
+ "kind": "service",
+ "category": "custom software development: web, mobile and APIs",
+ "primary": "Send a project brief",
+ "rounds": 3,
+ "start": "2026-12-04T16:51:55.016Z",
+ "by": "gate.mjs --start"
+}

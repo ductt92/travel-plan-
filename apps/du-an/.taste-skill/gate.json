@@ -1,0 +1,688 @@
+{
+ "start": "2026-12-04T16:51:55.016Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-04T16:54:09.942Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 11,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-04T16:59:53.636Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 9,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-04T17:02:46.752Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 8,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-04T17:06:51.084Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": ".taste-skill/site/du-an/index.html",
+  "url": null,
+  "root": ".taste-skill/site",
+  "kind": "service",
+  "category": "custom software development: web, mobile and APIs",
+  "primary": "Send a project brief",
+  "rounds": 3,
+  "start": "2026-12-04T16:51:55.016Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "1fb9e875ce50e716:eeeb8f92",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "1fb9e875ce50e716",
+ "page": ".taste-skill/site/du-an/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "no-visual",
+    "where": "section#approach \"We stay until it runs. We learn the busi\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#approach \"We stay until it runs. We learn the busi\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "section#approach > div.sc__stage > p.dfs__sub \"We learn the business first, test every \"",
+    "msg": "body text in #c9aeb0 on #7d0c14 reads 5.25:1 (needs 7:1)",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "section#approach > div.sc__stage > p.dfs__sub \"We learn the business first, test every \""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#approach / section#more",
+    "msg": "451px between these sections, +145% against the median 184px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#approach / section#more"
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#more / footer#contact",
+    "msg": "535px between these sections, +154% against the median 211px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#more / footer#contact"
+    ]
+   },
+   {
+    "check": "empty-area",
+    "where": "section#approach \"We stay until it runs. We learn the busi\"",
+    "msg": "89% of the section is empty: 1264px above its first content, 304px under its last (p.dfs__sub), 2% beside content that covers under half the container, in its 1800px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-area"
+    ],
+    "wheres": [
+     "section#approach \"We stay until it runs. We learn the busi\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.wrap > div.grid > div.frame.span-6:nth-of-type(2) > button.ui-pause.loop-pause \"Pause animation\"",
+    "msg": "Tab stop 11, button \"Pause animation\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.wrap > div.grid > div.frame.span-6:nth-of-type(2) > button.ui-pause.loop-pause \"Pause animation\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#approach \"We stay until it runs.We learn the busin\"",
+    "msg": "the content of section 5 runs 147px from the left and 147px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#approach \"We stay until it runs.We learn the busin\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--split / section#services",
+    "msg": "121px between these sections, -66% against the median 358px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--split / section#services"
+    ]
+   },
+   {
+    "check": "hero-lines",
+    "where": "section.hero h1",
+    "msg": "the check fills the h1 to 45 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 1440, 3 at most",
+    "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-lines"
+    ],
+    "wheres": [
+     "section.hero h1"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "flush",
+    "where": "section#stack > div.mo-lc__stage > div.mo-lc__cover",
+    "msg": "its first line sits 17px under the top edge of section#stack, where the ground changes",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "ul.ui-apps__list > li.ui-app:nth-of-type(1) > span.ui-app__text > span.ui-app__sub \"Pulls production orders over OData\"",
+    "msg": "shortened with an ellipsis (and 1 more like it: \"OAuth2 and OIDC for part\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "ul.ui-notify__list > li.ui-note:nth-of-type(3) > span.ui-note__text > span.ui-note__body \"Exported with an Excel sheet for the war\"",
+    "msg": "cut 14px at the bottom by the overflow of div.group > div.grid > article.card.card--row:nth-of-type(2) > div.panel: a fragment run out through its panel's edge",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#approach > div.sc__stage \"We stay until it runs. We learn the busi\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (a big scene on a software page: allowed, one scene at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#approach \"We stay until it runs. We learn the busi\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.wrap > div.grid > article.card.card--row:nth-of-type(1) > h3 \"E-learning platform for Japanese schools\"",
+    "msg": "\"E-learning platform for Japanese schools\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.at-rise.to-edge > div.ui.ui-panel > div.ui-chat__input > span.ui-chat__ph \"Write a message\"",
+    "msg": "1 line of text in drawn mocks read under 4.5:1 (1 colour pair), the worst \"Write a message\" in #956c6e on #e2e2e2 at 3.49:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#services / section#stack",
+    "msg": "91px between these sections, -57% against the median 211px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#more / footer#contact",
+    "msg": "uneven space at the edge of a band: 122px outside its edge, 413px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(2) > a \"Contact\"",
+    "msg": "\"Contact\" goes to #contact, the block it already sits in",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"Capability profile\"",
+    "msg": "\"Capability profile\" opens a section headed \"Web, mobile and APIs, built end to end\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "ul.ui-notify__list > li.ui-note:nth-of-type(3) > span.ui-note__text > span.ui-note__title \"40 labels and barcodes printed 1h\"",
+    "msg": "2 lines of div.ui.ui-notify fade out under its edge (\"40 labels and barcodes\", \"1h\"): drawn at a fraction of #7d0c14 on #ffffff, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--centre",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div.hero-text.grid > div.hero__text.span-5 > div.btn-row > button.btn.btn--secondary \"Download PDF\"",
+    "msg": "the button \"Download PDF\" (#dcd1d0) stands only 1.15:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.ui.ui-panel > div.ui-stat__chart > div.ui-stat__axis > span:nth-of-type(1) \"Nov 20\"",
+    "msg": "a muted 13px line of 1 row sits 8px under the drawing (svg): it reads as a caption: \"Nov 20\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "effect-kind",
+    "where": "div.hero-text.grid > div.hero__text.span-5 > div.btn-row > button.btn.btn--secondary",
+    "msg": "2 big scenes on a software page (data-big-scene or photo data-scene 1, data-print 1, large WebGL canvases that are no data-fx ground 0): one is allowed (house rule)",
+    "fix": "keep one big scene and turn the others into still pictures or the UI",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "loop-cycle",
+    "where": "div.hero-text.grid > div.hero__media.span-6 > div.stage > div.at-rise.fit",
+    "msg": "a fragment loop of 1.6 s: under the 2.5-4 s cycle, it reads as blinking",
+    "fix": "set the loop's cycle to 2.5-4 s (--m-cycle) with every keyframe on it, repeating",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"send a project brief\"",
+    "msg": "\"send a project brief\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "section#approach > div.sc__stage > p.dfs__sub \"We learn the business first, test every \"",
+    "msg": "1 text block starts on a left line at x 383, 303px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.at-rise.fit > div.ui.ui-panel > div.ui-pipe__head > span.ui-pipe__repo \"batch-record/api\"",
+    "msg": "shortened with an ellipsis (and 1 more like it: \"E-signature for finished\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "ol.ui-pipe__steps > li.ui-pipe__step:nth-of-type(4) > span.ui-pipe__name > span.ui-pipe__nm \"Build\"",
+    "msg": "cut 6px at the bottom by the overflow of section.hero.hero--split > div.wrap > div.hero-text.grid > div.hero__media.span-6: a fragment run out through its panel's edge (and 2 more like it: \"docker build .\", \"Queued\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui.ui-panel > ul.ui-checks__list > li.ui-check:nth-of-type(3) > span.ui-check__label \"Record line output\"",
+    "msg": "cut 5px at the bottom by the overflow of div.group > div.grid > article.card.card--row:nth-of-type(1) > div.panel: a fragment run out through its panel's edge (and 2 more like it: \"40 labels and barcodes p\", \"1h\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#more \"Eight more domains. From insurance to tr\"",
+    "msg": "pictures, effects and mocks cover 22% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#stack \"The stack we ship with. Every tool here \"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#more \"Eight more domains. From insurance to tr\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.ui.ui-panel > ol.ui-pipe__steps > li.ui-pipe__step:nth-of-type(5) > code.ui-pipe__cmd \"helm upgrade\"",
+    "msg": "3 lines of text in drawn mocks read under 4.5:1 (1 colour pair), the worst \"helm upgrade\" in #956c6e on #e2e2e2 at 3.49:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#approach / section#more",
+    "msg": "454px between these sections, +27% against the median 358px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#stack / section#domains",
+    "msg": "uneven space at the edge of a band: 97px outside its edge, 49px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "orphan",
+    "where": "div.wrap > div.grid > ul.rows.span-6:nth-of-type(1) > li:nth-of-type(2) \"Social networks Next.js, GraphQL, AWS\"",
+    "msg": "its last line holds only \"AWS\" (and 1 more like it: \"Design systems React, St\")",
+    "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "ol.ui-pipe__steps > li.ui-pipe__step:nth-of-type(1) > span.ui-pipe__name > span.ui-pipe__nm \"Checkout\"",
+    "msg": "7 lines of div.ui.ui-panel fade out under its edge (\"Checkout\", \"git fetch\", \"3s\"): drawn at a fraction of #7d0c14 on #ffffff, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x1",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"10+ / 20+ / 12\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 132,
+   "layout": 4
+  }
+ },
+ "open": [
+  {
+   "check": "no-visual",
+   "where": "section#approach \"We stay until it runs. We learn the busi\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#approach \"We stay until it runs. We learn the busi\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "section#approach > div.sc__stage > p.dfs__sub \"We learn the business first, test every \"",
+   "msg": "body text in #c9aeb0 on #7d0c14 reads 5.25:1 (needs 7:1)",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "section#approach > div.sc__stage > p.dfs__sub \"We learn the business first, test every \""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#approach / section#more",
+   "msg": "451px between these sections, +145% against the median 184px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#approach / section#more"
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#more / footer#contact",
+   "msg": "535px between these sections, +154% against the median 211px of gaps at a change of ground",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#more / footer#contact"
+   ]
+  },
+  {
+   "check": "empty-area",
+   "where": "section#approach \"We stay until it runs. We learn the busi\"",
+   "msg": "89% of the section is empty: 1264px above its first content, 304px under its last (p.dfs__sub), 2% beside content that covers under half the container, in its 1800px of rows (WARN over 35%, FAIL over 50%)",
+   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-area"
+   ],
+   "wheres": [
+    "section#approach \"We stay until it runs. We learn the busi\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.wrap > div.grid > div.frame.span-6:nth-of-type(2) > button.ui-pause.loop-pause \"Pause animation\"",
+   "msg": "Tab stop 11, button \"Pause animation\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.wrap > div.grid > div.frame.span-6:nth-of-type(2) > button.ui-pause.loop-pause \"Pause animation\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#approach \"We stay until it runs.We learn the busin\"",
+   "msg": "the content of section 5 runs 147px from the left and 147px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#approach \"We stay until it runs.We learn the busin\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "main#top > section.hero.hero--split / section#services",
+   "msg": "121px between these sections, -66% against the median 358px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--split / section#services"
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "hero-lines",
+   "where": "section.hero h1",
+   "msg": "the check fills the h1 to 45 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 1440, 3 at most",
+   "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-lines"
+   ],
+   "wheres": [
+    "section.hero h1"
+   ],
+   "reason": "stress test fills 45 Latin characters in Newsreader; the page's real h1 is 37 characters and sets on 3 lines at 1440"
+  }
+ ],
+ "warnCount": 31,
+ "at": "2026-12-04T17:02:46.753Z",
+ "openTold": true
+}

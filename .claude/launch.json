@@ -59,6 +59,14 @@
         "dev:home"
       ],
       "port": 5173
+    },
+    {
+      "name": "du-an",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "apps/du-an/scripts/serve.mjs"
+      ],
+      "port": 8767
     }
   ]
 }
