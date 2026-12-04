@@ -16,7 +16,7 @@ import Footer from '@/components/Footer';
 // rendered to plain HTML at build time with no React runtime in the browser: every word is in the file search engines read
 export const config = { unstable_runtimeJS: false };
 
-const TITLE = 'Capability profile: web, mobile and API development, end to end';
+const TITLE = 'Grinbit: web, mobile and API development, end to end';
 const DESCRIPTION = 'A software team with 10+ years and 20+ delivered projects in pharma, logistics, ERP, e-commerce and e-learning, building with React, Go, Node.js, Python and Kubernetes.';
 // the site's address: SITE_URL when set, else the Vercel production domain at build time
 const SITE = (process.env.SITE_URL
@@ -28,9 +28,10 @@ const URL_ = `${SITE}/du-an/`;
 const JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: 'Capability profile',
+  name: 'Grinbit',
+  logo: `${URL_}brand/logo.svg`,
   description: 'Web, mobile and API development, end to end: 20+ projects delivered since 2016 across 12 business domains.',
-  email: 'hello@capability.example',
+  email: 'hello@grinbit.example',
   knowsAbout: ['React', 'Next.js', 'Vue.js', 'React Native', 'Go', 'NestJS', '.NET', 'Python', 'Three.js', 'Kubernetes', 'SAP integration', 'ERP', 'E-commerce', 'Pharma manufacturing', 'Logistics', 'E-learning', 'Data mining'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -52,6 +53,7 @@ export default function Page() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={URL_} />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Grinbit" />
         <meta property="og:url" content={URL_} />
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content="20+ projects delivered across 12 domains. Web, mobile, APIs, 3D web and cloud." />
