@@ -20,11 +20,6 @@ export default function Footer() {
             <div className="span-2 footer__col"><h3>Domains</h3><ul><li><a href="#domains">In detail</a></li><li><a href="#more">All twelve</a></li></ul></div>
             <div className="span-2 footer__col"><h3>Approach</h3><ul><li><a href="#approach">How we work</a></li><li><a href="#contact">Contact</a></li></ul></div>
           </div>
-          <div className="footer__legal">
-            <span>&copy; 2026 Capability profile</span>
-            <div className="socials"></div>
-            <span className="t-small">Product names and logos are trademarks of their owners</span>
-          </div>
         </div>
       </div>
     </footer>
