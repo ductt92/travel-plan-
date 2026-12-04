@@ -47,8 +47,13 @@
       "permanent": true
     },
     {
-      "source": "/du-an/:path*",
-      "destination": "/grinbit/:path*",
+      "source": "/du-an/",
+      "destination": "/grinbit/",
+      "permanent": true
+    },
+    {
+      "source": "/du-an/:path+",
+      "destination": "/grinbit/:path+",
       "permanent": true
     }
   ]
