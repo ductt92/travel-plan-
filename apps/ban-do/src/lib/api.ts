@@ -67,3 +67,19 @@ export const postNote = (token: string, text: string) =>
 
 export const deleteNote = (token: string, id: number) =>
   call<{ ok: true }>(`?notes&id=${id}`, { token, method: 'DELETE' });
+
+// Ảnh theo tỉnh/năm: ai cũng xem được, thêm/xoá cần đăng nhập
+export interface ServerPhoto { id: number; province: string; year: number; thumb: string; by: string; at: string }
+
+export const loadPhotos = () => call<{ photos: ServerPhoto[] }>('?photos').then(r => r.photos);
+
+/** Ảnh bản vừa, server trả thẳng bytes JPEG nên dùng được làm src của <img>. */
+export const photoUrl = (id: number) => `${base()}?photo=${id}`;
+
+export const postPhoto = (token: string, code: string, year: number, image: string, thumb: string) =>
+  call<{ photo: ServerPhoto }>(`?photos&province=${encodeURIComponent(code)}&year=${year}`, {
+    token, method: 'POST', body: JSON.stringify({ image, thumb }),
+  }).then(r => r.photo);
+
+export const deletePhoto = (token: string, id: number) =>
+  call<{ ok: true }>(`?photos&id=${id}`, { token, method: 'DELETE' });

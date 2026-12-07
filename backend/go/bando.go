@@ -67,7 +67,7 @@ func banDoPool(ctx context.Context) (*pgxpool.Pool, error) {
 		return nil, err
 	}
 	banDoOnce.Do(func() {
-		for _, q := range banDoTables {
+		for _, q := range append(banDoTables, banDoPhotoTables...) {
 			if _, banDoErr = p.Exec(ctx, q); banDoErr != nil {
 				return
 			}
@@ -387,6 +387,10 @@ func BanDo(w http.ResponseWriter, r *http.Request) {
 	}
 	if q.Has("notes") {
 		banDoNotes(w, r, p, user)
+		return
+	}
+	if q.Has("photos") || q.Has("photo") {
+		banDoPhotos(w, r, p, user)
 		return
 	}
 	// hỏi xem phiên đăng nhập còn dùng được không

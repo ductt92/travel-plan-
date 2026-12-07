@@ -8,6 +8,7 @@ import LogDialog, { type FeedRow } from './LogDialog';
 import NotesDialog from './NotesDialog';
 import { useConfirm } from './ConfirmDialog';
 import ProvinceDialog from './ProvinceDialog';
+import ShareDialog from './ShareDialog';
 import VietnamMap from './VietnamMap';
 import WhenButton from './WhenButton';
 import WhenDialog from './WhenDialog';
@@ -17,6 +18,7 @@ import { inPeriod, scopeLabel, scopeShort } from '@/lib/period';
 import { useEntries } from '@/lib/use-entries';
 import { useMedia } from '@/lib/use-media';
 import { useNotes } from '@/lib/use-notes';
+import { photosFor, usePhotos } from '@/lib/use-photos';
 import type { Entries, Level, Period } from '@/lib/types';
 
 const TOTAL = provinces.length;
@@ -52,6 +54,8 @@ export default function TravelMap({
   const [notesAfterLogin, setNotesAfterLogin] = useState(false);
   const love = useNotes(token, userName, onSignOut, notesOpen);
   const [confirmNode, ask] = useConfirm();
+  const pics = usePhotos(token, onSignOut);
+  const [shareOpen, setShareOpen] = useState(false);
 
   const openNotes = () => {
     setHovered(null);
@@ -84,6 +88,11 @@ export default function TravelMap({
     return s === 'wish' ? 'wish' : s === 'visited' ? 1 : 0;
   }, [countOf, entries, period.year]);
 
+  const photosOf = useCallback(
+    (code: string) => photosFor(pics.photos, code, period.year),
+    [pics.photos, period.year],
+  );
+
   const clearPeriod = useCallback(() => setPeriod({ year: null, month: null }), []);
 
   const pick = useCallback((code: string) => {
@@ -99,13 +108,13 @@ export default function TravelMap({
 
   // bảng bên phải không phải modal nên phải tự nghe Esc, và nhường popup đang chồng lên
   useEffect(() => {
-    if (!panel || findOpen || whenOpen || logOpen || loginOpen || notesOpen) return;
+    if (!panel || findOpen || whenOpen || logOpen || loginOpen || notesOpen || shareOpen) return;
     const onKey = (ev: KeyboardEvent) => {
       if (ev.key === 'Escape') setSelected(null);
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [panel, findOpen, whenOpen, logOpen, loginOpen, notesOpen]);
+  }, [panel, findOpen, whenOpen, logOpen, loginOpen, notesOpen, shareOpen]);
 
   const scope = scopeLabel(period);
 
@@ -197,6 +206,9 @@ export default function TravelMap({
                   Note tình yêu
                   {love.unread > 0 && <span className="count love-badge">{love.unread}</span>}
                 </Button>
+                <Button className="tool tool-key" icon={<span aria-hidden="true">↗</span>} onClick={() => { setHovered(null); setShareOpen(true); }}>
+                  Chia sẻ
+                </Button>
                 {canEdit ? (
                   <Button variant="tinted" color="primary" className="tool tool-key tool-auth" icon={<LockIcon open />} onClick={onSignOut}
                     title={`Đang đăng nhập: ${userName}. Bấm để thoát`}>
@@ -241,6 +253,7 @@ export default function TravelMap({
               hovered={hovered}
               selected={selected}
               spotlight={spotlight}
+              photosOf={photosOf}
               onHover={setHovered}
               onPick={pick}
             />
@@ -310,6 +323,24 @@ export default function TravelMap({
           });
         }}
         onClearPeriod={clearPeriod}
+        photos={pics.photos}
+        photoError={pics.error}
+        onAddPhotos={pics.add}
+        onRemovePhoto={(code, year, id) => ask({
+          title: 'Xoá ảnh này?',
+          content: 'Ảnh sẽ mất hẳn, không lấy lại được.',
+          onOk: () => pics.remove(code, year, id),
+        })}
+      />
+
+      <ShareDialog
+        open={shareOpen}
+        year={period.year}
+        visited={visited}
+        trips={rows.length}
+        levelOf={levelOf}
+        photosOf={photosOf}
+        onClose={() => setShareOpen(false)}
       />
 
       <FindDialog

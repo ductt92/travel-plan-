@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Button } from 'react-liquis-glass';
 import { CloseIcon, PlusIcon } from 'react-liquis-glass/icons';
+import PhotoSection from './PhotoSection';
 import TripForm from './TripForm';
+import type { Photos } from '@/lib/use-photos';
 import { PinIcon } from './icons';
 import { CLIP, REGION } from '@/lib/map-data';
 import { fmtRange, nights, stars } from '@/lib/format';
@@ -30,6 +32,10 @@ interface Props {
   onUpdate: (id: number, data: TripDraft) => void;
   onRemove: (id: number) => void;
   onClearPeriod: () => void;
+  photos: Photos;
+  photoError: string | null;
+  onAddPhotos: (code: string, year: number, files: File[]) => Promise<number>;
+  onRemovePhoto: (code: string, year: number, id: number) => void;
 }
 
 export default function ProvinceDialog({ province, modal, onClose, ...rest }: Props) {
@@ -53,6 +59,7 @@ type BodyProps = Omit<Props, 'modal'> & { province: Province };
 function Body({
   province, entry, level, period, canEdit,
   onClose, onStatus, onAdd, onUpdate, onRemove, onClearPeriod,
+  photos, photoError, onAddPhotos, onRemovePhoto,
 }: BodyProps) {
   /** id chuyến đang sửa, 'new' nếu đang thêm, null nếu không mở form nào. */
   const [editing, setEditing] = useState<number | 'new' | null>(null);
@@ -113,6 +120,17 @@ function Body({
       </div>
 
       <div className="dlg-body">
+        <PhotoSection
+          code={province.code}
+          trips={entry.trips}
+          year={period.year}
+          photos={photos}
+          canEdit={canEdit}
+          error={photoError}
+          onAdd={(y, files) => onAddPhotos(province.code, y, files)}
+          onRemove={(y, id) => onRemovePhoto(province.code, y, id)}
+        />
+
         <div className="sec-head">
           <h4>{shown.length ? `${shown.length} chuyến đi${period.year ? ` · ${scopeShort(period)}` : ''}` : 'Chuyến đi'}</h4>
           {canEdit && editing !== 'new' && (

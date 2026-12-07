@@ -36,6 +36,11 @@ trang hsk6 (`HSK6_PASS`, cho Ngọc); `GET /terms?check` trả `200 {ok: true}` 
 (`APP_SECRET` hoặc `HSK6_PASS`): `PUT ?province=` đặt trạng thái, `POST ?province=` thêm chuyến,
 `PATCH ?province=&id=` sửa, `DELETE ?province=&id=` xoá. Bảng `provinces` và `trips` tự tạo ở lần
 gọi đầu. Ngày đọc ra bằng `from_date::text` cho khỏi trôi theo múi giờ.
+Ảnh theo tỉnh/năm đi chung function này (`node/bandophotos.js`, `go/bandophotos.go`): `GET ?photos` ai cũng đọc được,
+trả `{photos: [{id, province, year, thumb, by, at}]}` với `thumb` là data URL JPEG ~160px; `GET ?photo=<id>` trả thẳng bytes JPEG
+bản vừa (cache lâu); `POST ?photos&province=&year=` với `{image, thumb}` (data URL JPEG, ảnh ≤ 2,5 MB) cần đăng nhập, mỗi tỉnh
+mỗi năm tối đa 5 ảnh (khoá `pg_advisory_xact_lock` theo tỉnh+năm, quá thì `409`); `DELETE ?photos&id=` cần quyền xoá.
+Ảnh nằm trong bảng `province_photos` (bytea), tự tạo ở lần gọi đầu.
 
 **`POST /api/<go|node>/ai`** với `{model?, provider?, system?, contents: [{role, parts: [{text}]}]}` → `200 {text, provider, model}`.
 Server chỉ nhận đúng dạng hội thoại, tối đa 16 lượt, mỗi đoạn 8000 ký tự. Gọi lần lượt các AI có khóa

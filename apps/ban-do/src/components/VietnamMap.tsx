@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { byCode, provinces } from '@/lib/map-data';
 import type { Level, Province } from '@/lib/types';
+import type { Photo } from '@/lib/use-photos';
 
 interface Props {
   width: number;
@@ -10,6 +11,8 @@ interface Props {
   hovered: string | null;
   selected: string | null;
   spotlight: string[];
+  /** Ảnh của tỉnh trong năm đang xem, vẽ thành ảnh tròn nhỏ trên bản đồ. */
+  photosOf?: (code: string) => Photo[];
   onHover: (code: string | null) => void;
   onPick: (code: string) => void;
 }
@@ -46,7 +49,7 @@ function layoutLabels(countOf: (code: string) => number): Label[] {
 }
 
 export default function VietnamMap({
-  width, height, levelOf, countOf, hovered, selected, spotlight, onHover, onPick,
+  width, height, levelOf, countOf, hovered, selected, spotlight, photosOf, onHover, onPick,
 }: Props) {
   const labels = useMemo(() => layoutLabels(countOf), [countOf]);
   const spots = useMemo(() => new Set(spotlight), [spotlight]);
@@ -115,6 +118,41 @@ export default function VietnamMap({
           );
         })}
       </g>
+
+      {photosOf && (
+        <g className="pins">
+          <defs>
+            <clipPath id="pin-clip" clipPathUnits="objectBoundingBox">
+              <circle cx=".5" cy=".5" r=".5" />
+            </clipPath>
+          </defs>
+          {provinces.map(p => {
+            const list = photosOf(p.code);
+            if (!list.length) return null;
+            const r = 12;
+            const x = p.lx;
+            const y = p.ly - 22;
+            return (
+              <g key={p.code} className="pin" onClick={() => onPick(p.code)}
+                onPointerEnter={() => onHover(p.code)} onPointerLeave={() => onHover(null)}>
+                {/* xếp chồng: ảnh thứ hai, thứ ba lấp ló phía sau */}
+                {list.length > 2 && <circle className="pin-back" cx={x + 5} cy={y - 2} r={r} />}
+                {list.length > 1 && <circle className="pin-back" cx={x + 2.5} cy={y - 1} r={r} />}
+                <path className="pin-tail" d={`M${x - 4} ${y + r - 2} L${x} ${y + r + 5} L${x + 4} ${y + r - 2} Z`} />
+                <circle className="pin-ring" cx={x} cy={y} r={r + 1.6} />
+                <image href={list[0].thumb} x={x - r} y={y - r} width={r * 2} height={r * 2}
+                  clipPath="url(#pin-clip)" preserveAspectRatio="xMidYMid slice" />
+                {list.length > 1 && (
+                  <>
+                    <circle className="pin-n-bg" cx={x + r - 1} cy={y - r + 2} r={5} />
+                    <text className="pin-n" x={x + r - 1} y={y - r + 4.1}>{list.length}</text>
+                  </>
+                )}
+              </g>
+            );
+          })}
+        </g>
+      )}
     </svg>
   );
 }

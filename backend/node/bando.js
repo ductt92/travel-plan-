@@ -12,6 +12,8 @@
 // POST   …?notes                {text}       → thêm lời nhắn, trả về { note }
 // DELETE …?notes&id=<n>                      → xoá lời nhắn (người viết, hoặc tài khoản có quyền xoá)
 // Lời nhắn là chuyện riêng nên cả đọc cũng cần đăng nhập.
+//
+// Ảnh theo tỉnh/năm (?photos, ?photo=<id>): xem bandophotos.js.
 // POST   …?telegram                           → webhook của bot Telegram: tin nhắn từ TELEGRAM_CHAT_ID
 //                                               thành lời nhắn của TELEGRAM_REPLY_AS (mặc định "Đức").
 //                                               Chốt bằng header X-Telegram-Bot-Api-Secret-Token = TELEGRAM_WEBHOOK_SECRET.
@@ -21,6 +23,7 @@
 import { can, currentUser } from './accounts.js';
 import { timingSafeEqual } from 'node:crypto';
 import { db, fail, readJson, send } from './common.js';
+import { PHOTO_TABLES, photos } from './bandophotos.js';
 
 const TABLES = `
 DO $$ BEGIN
@@ -61,7 +64,7 @@ CREATE TABLE IF NOT EXISTS love_notes (
 let ready = null;
 async function pool() {
   const p = await db();
-  ready ??= p.query(TABLES).catch(e => { ready = null; throw e; });
+  ready ??= p.query(TABLES + PHOTO_TABLES).catch(e => { ready = null; throw e; });
   await ready;
   return p;
 }
@@ -224,10 +227,12 @@ export default async function banDo(req, res) {
 
   let user = null;
   const isNotes = url.searchParams.has('notes');
+  const isPhotos = url.searchParams.has('photos') || url.searchParams.has('photo');
   if (method !== 'GET' || url.searchParams.has('check') || isNotes) {
     try { user = await currentUser(req); } catch { return fail(res, 500, 'lỗi đọc dữ liệu'); }
   }
   if (isNotes) return notes(req, res, p, user, url);
+  if (isPhotos) return photos(req, res, p, user, url);
   // hỏi xem phiên đăng nhập còn dùng được không
   if (method === 'GET' && url.searchParams.has('check'))
     return user ? send(res, 200, { ok: true, user }) : fail(res, 401, 'chưa đăng nhập');
